@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sticker &amp; Emoji Generator — Private Browser Editor</title>
+    <meta
+      name="description"
+      content="Create platform-ready stickers and custom emoji from images, GIFs, and short videos. Edit and export locally in your browser."
+    />
+    <link rel="canonical" href="https://example.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sticker &amp; Emoji Generator" />
+    <meta property="og:title" content="Sticker &amp; Emoji Generator — Private Browser Editor" />
+    <meta
+      property="og:description"
+      content="Create platform-ready stickers and emoji locally in your browser."
+    />
+    <meta property="og:url" content="https://example.com/" />
+    <meta property="og:image" content="https://example.com/images/social-preview.svg" />
+    <meta
+      property="og:image:alt"
+      content="Sticker &amp; Emoji Generator on a purple checkerboard background"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Sticker &amp; Emoji Generator — Private Browser Editor" />
+    <meta
+      name="twitter:description"
+      content="Create platform-ready stickers and emoji locally in your browser."
+    />
+    <meta name="twitter:image" content="https://example.com/images/social-preview.svg" />
+    <meta name="theme-color" content="#6d28d9" />
+    <link rel="icon" href="%BASE_URL%favicon/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
+    <link rel="stylesheet" href="./src/styles/main.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "Sticker & Emoji Generator",
+            "url": "https://example.com/",
+            "description": "Create platform-ready stickers and emoji locally in your browser."
+          },
+          {
+            "@type": "WebApplication",
+            "name": "Sticker & Emoji Generator",
+            "url": "https://example.com/generator/",
+            "applicationCategory": "GraphicsApplication",
+            "browserRequirements": "A modern browser with Canvas and JavaScript support",
+            "description": "A local-first browser editor for preparing stickers and custom emoji for messaging platforms.",
+            "publisher": { "@type": "Organization", "name": "Sticker & Emoji Generator" }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Are my images or videos uploaded?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Selected media is processed locally in your browser and is not uploaded for processing. The website may still request its public code, fonts, analytics, or advertising assets."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can this tool install a sticker in a messaging app?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. It prepares a downloadable file. You then add that file through the messaging platform's own sticker or custom emoji workflow."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why can animated exports take longer?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Animated files contain many frames. The browser must decode, resize, encode, and measure those frames on your device, and may retry with stricter settings to meet a size limit."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Will every exported file be accepted?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The generator checks known dimensions, formats, duration, frame rate, transparency, and byte limits. Platforms can change their rules, and compatibility presets such as Google Chat cannot guarantee acceptance."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+      <nav class="nav-wrap" aria-label="Primary navigation">
+        <a class="brand" href="%BASE_URL%">Sticker &amp; Emoji Generator</a>
+        <div class="nav-links">
+          <a href="%BASE_URL%generator/">Generator</a><a href="%BASE_URL%guides/">Guides</a
+          ><a href="%BASE_URL%about/">About</a>
+        </div>
+      </nav>
+    </header>
+    <main id="main-content">
+      <section class="hero page-shell" aria-labelledby="home-title">
+        <p class="eyebrow">Local-first creative utility</p>
+        <h1 id="home-title">Create platform-ready stickers and emoji locally in your browser.</h1>
+        <p class="lede">
+          Drop in an animated GIF or short video and get three ready-to-pick motion versions, or use
+          the advanced editor to crop, position, erase a background, add transparent padding, and
+          tune an exact export.
+        </p>
+        <p class="trust-note">
+          <strong>Your selected files stay on your device.</strong> They are processed locally in
+          your browser and are not uploaded for processing.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="%BASE_URL%generator/">Open the generator</a
+          ><a class="btn" href="%BASE_URL%guides/">Read platform guides</a>
+        </div>
+      </section>
+
+      <aside class="ad-slot page-shell" aria-label="Advertisement placeholder">
+        <span>Advertisement</span>
+        <p>Reserved ad space. No advertising script is loaded in this development build.</p>
+      </aside>
+
+      <section class="section page-shell" aria-labelledby="platforms-heading">
+        <p class="eyebrow">One editor, useful presets</p>
+        <h2 id="platforms-heading">Prepare files for the places you chat</h2>
+        <p>
+          Choose a preset for WhatsApp static or animated stickers, WeChat animated emoji, Telegram
+          stickers or emoji, Slack custom emoji, Discord emoji or stickers, Signal stickers, or a
+          Google Chat compatibility export. A custom preset is available when you need exact
+          dimensions of your own.
+        </p>
+        <ul class="grid-3" role="list">
+          <li class="card">
+            <h3>Static assets</h3>
+            <p>
+              Export transparent PNG or WebP files with exact dimensions and measured file sizes.
+              Available editing tools include crop, scale, rotation, padding, a manual eraser,
+              sampled-color removal, outline, and shadow.
+            </p>
+          </li>
+          <li class="card">
+            <h3>Animated beta</h3>
+            <p>
+              Trim short GIF or browser-decodable video inputs, reduce frame rate, and create
+              supported animated formats. Animation processing loads separately and depends on the
+              encoders available in this browser build.
+            </p>
+          </li>
+          <li class="card">
+            <h3>Clear compliance results</h3>
+            <p>
+              See required, recommended, and unverified checks separately. The tool prepares files
+              only; it does not publish or install them in a messaging service.
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section page-shell" aria-labelledby="workflow-heading">
+        <h2 id="workflow-heading">From source file to downloadable asset</h2>
+        <ol class="steps">
+          <li>
+            <strong>Choose a destination.</strong> For motion, select WhatsApp or WeChat and upload
+            once to receive three automatic versions.
+          </li>
+          <li>
+            <strong>Edit visually.</strong> Upload a supported file, then crop, position, rotate,
+            add padding, or refine transparency.
+          </li>
+          <li>
+            <strong>Optimize and verify.</strong> The browser encodes the asset, measures the real
+            output, and reports known constraints.
+          </li>
+          <li>
+            <strong>Download.</strong> Save the generated file, then add it manually through the
+            destination platform.
+          </li>
+        </ol>
+      </section>
+
+      <section class="section page-shell" aria-labelledby="limitations-heading">
+        <h2 id="limitations-heading">Browser and device limitations</h2>
+        <p>
+          Large animated sources can require substantial memory because every frame must be decoded.
+          Older browsers may not support WebP encoding, particular video inputs, or the codecs
+          needed for an animated output. The generator reports unavailable capabilities instead of
+          simulating a conversion. For best results, use a current desktop browser, short clips, and
+          modest source dimensions.
+        </p>
+        <p>
+          Animated processing is labelled beta. It can be slower on phones, and the browser tab must
+          remain open until encoding finishes. WhatsApp animated WebP is supported; pack import is
+          still external. WeChat is a compatibility preset, and Telegram TGS generation is not
+          included.
+        </p>
+      </section>
+
+      <section class="section page-shell" aria-labelledby="privacy-heading">
+        <h2 id="privacy-heading">Designed around local processing</h2>
+        <p>
+          The original file, pixels, frames, edits, and generated output remain in browser memory
+          during your session. Exports are freshly rendered, which removes source image metadata
+          such as GPS information. Generated files are not stored in an account or database.
+        </p>
+        <p>
+          Normal website resources can still be requested over the network. Learn exactly what is
+          and is not collected in the <a href="%BASE_URL%privacy/">privacy policy</a>, or read
+          <a href="%BASE_URL%about/">how browser processing works</a>.
+        </p>
+      </section>
+
+      <section class="section page-shell prose" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Frequently asked questions</h2>
+        <details>
+          <summary>Are my images or videos uploaded?</summary>
+          <p>
+            No. Selected media is processed locally in your browser and is not uploaded for
+            processing. The website may still request its public code, fonts, analytics, or
+            advertising assets.
+          </p>
+        </details>
+        <details>
+          <summary>Can this tool install a sticker in a messaging app?</summary>
+          <p>
+            No. It prepares a downloadable file. You then add that file through the messaging
+            platform's own sticker or custom emoji workflow.
+          </p>
+        </details>
+        <details>
+          <summary>Why can animated exports take longer?</summary>
+          <p>
+            Animated files contain many frames. The browser must decode, resize, encode, and measure
+            those frames on your device, and may retry with stricter settings to meet a size limit.
+          </p>
+        </details>
+        <details>
+          <summary>Will every exported file be accepted?</summary>
+          <p>
+            The generator checks known dimensions, formats, duration, frame rate, transparency, and
+            byte limits. Platforms can change their rules, and compatibility presets such as Google
+            Chat cannot guarantee acceptance.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-wrap">
+        <p>
+          Sticker &amp; Emoji Generator is an independent utility and is not endorsed by any
+          messaging platform.
+        </p>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="%BASE_URL%guides/">Guides</a><a href="%BASE_URL%privacy/">Privacy</a
+          ><a href="%BASE_URL%terms/">Terms</a><a href="%BASE_URL%about/">About</a>
+        </nav>
+      </div>
+    </footer>
+    <script type="module" src="./src/pages/site.ts"></script>
+  </body>
+</html>

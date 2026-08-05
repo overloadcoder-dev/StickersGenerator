@@ -1,0 +1,25 @@
+{
+  "name": "Sticker & Emoji Generator",
+  "short_name": "Sticker Maker",
+  "description": "Create platform-ready stickers and emoji locally in your browser.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f5ff",
+  "theme_color": "#6d28d9",
+  "icons": [
+    {
+      "src": "favicon/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "favicon/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

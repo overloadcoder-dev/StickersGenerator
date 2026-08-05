@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy — Sticker &amp; Emoji Generator</title>
+    <meta
+      name="description"
+      content="Learn how Sticker &amp; Emoji Generator processes selected media locally, handles preferences, and limits analytics data."
+    />
+    <link rel="canonical" href="https://example.com/privacy/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Sticker &amp; Emoji Generator" />
+    <meta property="og:title" content="Privacy Policy — Sticker &amp; Emoji Generator" />
+    <meta
+      property="og:description"
+      content="A plain-language explanation of local media processing and limited site data."
+    />
+    <meta property="og:url" content="https://example.com/privacy/" />
+    <meta property="og:image" content="https://example.com/images/social-preview.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Privacy Policy — Sticker &amp; Emoji Generator" />
+    <meta
+      name="twitter:description"
+      content="A plain-language explanation of local media processing and limited site data."
+    />
+    <meta name="twitter:image" content="https://example.com/images/social-preview.svg" />
+    <link rel="icon" href="%BASE_URL%favicon/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
+    <link rel="stylesheet" href="../src/styles/main.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+      <nav class="nav-wrap" aria-label="Primary navigation">
+        <a class="brand" href="%BASE_URL%">Sticker &amp; Emoji Generator</a>
+        <div class="nav-links">
+          <a href="%BASE_URL%generator/">Generator</a><a href="%BASE_URL%guides/">Guides</a
+          ><a href="%BASE_URL%about/">About</a>
+        </div>
+      </nav>
+    </header>
+    <main id="main-content" class="page-shell">
+      <header class="hero">
+        <p class="eyebrow">Effective August 4, 2026</p>
+        <h1>Privacy policy</h1>
+        <p class="lede">
+          The generator is built so selected media can be edited and exported without sending it to
+          a processing service.
+        </p>
+      </header>
+      <article class="prose">
+        <section>
+          <h2>Media processing</h2>
+          <p>
+            Selected images, GIFs, and videos are decoded, edited, and encoded locally by your
+            browser. We do not send file contents, filenames, pixels, frames, Canvas contents, image
+            metadata, editing history, or generated outputs to a server for processing.
+          </p>
+          <p>
+            Source and working data are held in memory for the session. Object URLs and processing
+            resources are released when replaced, removed, or no longer needed. Generated media is
+            not stored in an account, database, or IndexedDB by this release.
+          </p>
+        </section>
+        <section>
+          <h2>Metadata and downloads</h2>
+          <p>
+            Exports are freshly rendered rather than copying the original container. This removes
+            source metadata, including EXIF and GPS data. You choose when to download a completed
+            Blob to your device.
+          </p>
+        </section>
+        <section>
+          <h2>Preferences stored on this device</h2>
+          <p>
+            The site may use localStorage for non-sensitive preferences such as theme, last selected
+            platform and asset type, whether advanced controls are expanded, and editor preferences.
+            It does not intentionally store file contents, filenames, export Blobs, eraser masks,
+            frames, pack metadata, or private image information. You can clear these preferences
+            using your browser’s site-data controls.
+          </p>
+        </section>
+        <section>
+          <h2>Network requests and optional measurement</h2>
+          <p>
+            Local processing does not mean the website makes no network requests. Your browser
+            normally requests the site bundle and public assets. A production operator may later add
+            privacy-respecting analytics or advertising after updating this policy and the site’s
+            security configuration.
+          </p>
+          <p>
+            If analytics is enabled, permitted events are limited to broad, non-sensitive signals
+            such as the generator opening, a profile or mode selection, a success or failure
+            category, and broad performance timing. Analytics must not include filenames, exact file
+            sizes, image dimensions, media content or hashes.
+          </p>
+        </section>
+        <section>
+          <h2>Third parties and retention</h2>
+          <p>
+            This development release does not include accounts, cloud storage, remote
+            media-processing APIs, or live advertising credentials. Hosting providers may process
+            routine request information such as IP address, user agent, requested path, and
+            timestamps under their own policies and retention practices.
+          </p>
+        </section>
+        <section>
+          <h2>Your choices and policy changes</h2>
+          <p>
+            You can avoid processing by not selecting a file, cancel an operation, remove the
+            selected file, clear local preferences, or close the tab. Material changes to collection
+            or processing practices should be reflected here with a new effective date before they
+            take effect.
+          </p>
+          <p>
+            Questions about this policy should be directed through the contact method published by
+            the site operator when a production origin is configured. The placeholder deployment
+            does not yet publish a contact address.
+          </p>
+        </section>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-wrap">
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="%BASE_URL%generator/">Generator</a><a href="%BASE_URL%guides/">Guides</a
+          ><a aria-current="page" href="%BASE_URL%privacy/">Privacy</a
+          ><a href="%BASE_URL%terms/">Terms</a>
+        </nav>
+      </div>
+    </footer>
+    <script type="module" src="../src/pages/site.ts"></script>
+  </body>
+</html>
