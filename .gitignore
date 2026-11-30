@@ -1,7 +1,9 @@
 node_modules/
+.nuxt/
+.output/
 dist/
+debug.log
+public/ffmpeg/
 playwright-report/
 test-results/
-coverage/
-*.log
-.DS_Store
+.env

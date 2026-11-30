@@ -1,0 +1,37 @@
+import { expect, test } from '@playwright/test'
+
+test('finds import guides by platform, format and asset type', async ({ page }) => {
+  await page.goto('./guides/')
+  const search = page.getByRole('searchbox', { name: 'Search guides' })
+  await search.fill('discord apng')
+  await expect(page.getByRole('status')).toHaveText('1 preset')
+  await expect(page.locator('#discord-animated-sticker')).toContainText('Server Settings')
+  await expect(page.getByRole('link', { name: 'Open preset for Discord animated sticker' })).toHaveAttribute('href', /preset=discord-animated-sticker/)
+  await page.getByLabel('Asset type').selectOption('emoji')
+  await expect(page.getByRole('status')).toHaveText('0 presets')
+  await expect(page.getByText('No guides match your filters.', { exact: false })).toBeVisible()
+  await page.getByRole('button', { name: 'Clear filters' }).click()
+  await expect(search).toBeFocused()
+  await expect(search).toHaveValue('')
+  await expect(page.getByRole('navigation', { name: 'Guide sections' })).toBeVisible()
+
+  await search.fill('telegram video sticker')
+  const telegram = page.locator('#telegram-video-sticker')
+  await expect(telegram.getByText('Export unavailable')).toBeVisible()
+  await expect(telegram.getByRole('link', { name: /Open.*preset/i })).toHaveCount(0)
+})
+
+test('keeps direct preset anchors and keyboard controls usable in forced colors at 320 CSS pixels', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 })
+  await page.emulateMedia({ forcedColors: 'active', reducedMotion: 'reduce' })
+  await page.goto('./guides/#google-chat-animated-emoji')
+  const target = page.locator(':target')
+  await expect(target).toHaveAttribute('id', 'google-chat-animated-emoji')
+  await expect(target.getByText('Compatibility preset')).toBeVisible()
+  const search = page.getByRole('searchbox', { name: 'Search guides' })
+  await search.focus()
+  await search.press('Tab')
+  await expect(page.getByLabel('Asset type')).toBeFocused()
+  await expect(page.getByLabel('Asset type')).toHaveCSS('outline-style', 'solid')
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+})

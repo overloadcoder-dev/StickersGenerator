@@ -1,7 +1,0 @@
-name = "sticker-emoji-generator"
-compatibility_date = "2026-08-04"
-pages_build_output_dir = "./dist"
-
-# Cloudflare Pages build command: npm run build
-# Configure STICKER_SITE_ORIGIN and STICKER_BASE in the Pages environment.
-# Response headers are defined in public/_headers. Expand its CSP before enabling AdSense.
