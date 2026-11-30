@@ -11,42 +11,40 @@ const platforms = [
   { name: 'Google Chat', preset: 'google-chat-static-emoji', color: '#19704c', icon: MessageCircle },
 ]
 const steps = [
-  { title: 'Add an image', body: 'Start with a photo, an illustration, or the bundled example.', icon: ImagePlus },
-  { title: 'Make it yours', body: 'Choose a platform, frame your image, and add an outline or clean up the background.', icon: SlidersHorizontal },
-  { title: 'Save and share', body: 'Preview the exported file, download it, then import it in your chat app.', icon: Download },
+  { title: 'Add a file', body: 'Choose a photo, illustration, or short clip. You can also start with the fox example.', icon: ImagePlus },
+  { title: 'Edit and preview', body: 'Choose a platform preset, then frame your image, clean up its background, or trim your clip.', icon: SlidersHorizontal },
+  { title: 'Download and share', body: 'Check your export, download it, and follow the import guide for your chat app.', icon: Download },
 ]
 </script>
 
 <template>
   <section class="shell home-hero">
     <div class="hero-copy">
-      <p class="hero-kicker"><Sparkles :size="16" /> The browser sticker maker</p>
       <h1>Make it a<br><em>sticker.</em></h1>
-      <p class="hero-description">Turn photos, artwork, and short clips into stickers and custom emoji for the chats you love.</p>
+      <p class="hero-description">Turn photos, artwork, and short clips into stickers and custom emoji for your favorite chat apps.</p>
       <div class="flex flex-wrap gap-3 hero-actions">
         <NuxtLink class="button button-primary button-large" to="/generator/">Make a sticker <ArrowRight :size="19" /></NuxtLink>
         <NuxtLink class="button button-secondary button-large" :to="{ path: '/generator/', query: { mode: 'animation' } }"><CirclePlay :size="18" /> Convert animation</NuxtLink>
       </div>
       <p class="hero-privacy"><LockKeyhole :size="15" /> Files stay on your device</p>
     </div>
-    <div class="hero-art" aria-label="An example sticker made from fox artwork">
+    <div class="hero-art">
       <div class="art-orbit art-orbit-one" aria-hidden="true"></div>
       <div class="art-orbit art-orbit-two" aria-hidden="true"></div>
       <Sparkles class="art-sparkle one" :size="43" aria-hidden="true" />
       <Sparkles class="art-sparkle two" :size="30" aria-hidden="true" />
-      <div class="art-card">
-        <div class="art-card-top" aria-hidden="true"><i></i><i></i><i></i><span>Sticker preview</span></div>
+      <figure class="art-card">
         <div class="art-board checkerboard">
           <img :src="base + 'examples/fox.webp'" :srcset="`${base}examples/fox-440.webp 440w, ${base}examples/fox.webp 620w`" sizes="(max-width: 540px) 230px, (max-width: 700px) 260px, 345px" alt="Orange plush fox with a white sticker outline" width="620" height="620" fetchpriority="high">
         </div>
-        <div class="art-card-bottom"><span>Fox sticker</span><span>Transparent WebP</span></div>
-      </div>
+        <figcaption class="art-card-caption"><span>Fox sticker</span><span>Transparent WebP</span></figcaption>
+      </figure>
       <NuxtLink :to="{ path: '/generator/', query: { example: 'fox' } }" class="art-link">Try this example <ArrowUpRight :size="15" /></NuxtLink>
     </div>
   </section>
   <section class="platform-band" aria-labelledby="platform-title">
     <div class="shell platform-inner">
-      <h2 id="platform-title">Choose where<br>to share it</h2>
+      <h2 id="platform-title">Choose where to share it</h2>
       <div class="platform-links">
         <NuxtLink v-for="{ name, preset, color, icon } in platforms" :key="preset" :to="{ path: '/generator/', query: { preset } }">
           <span class="platform-mark" :style="{ '--platform': color }" aria-hidden="true"><component :is="icon" :size="16" /></span>{{ name }}

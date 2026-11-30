@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowDown, ArrowUpRight, Check, CirclePlay, Download, FileImage, ImagePlus, LoaderCircle, LockKeyhole, Settings2, UploadCloud, X } from 'lucide-vue-next'
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, CirclePlay, Download, FileImage, ImagePlus, LoaderCircle, LockKeyhole, Settings2, UploadCloud, X } from 'lucide-vue-next'
 import type { Tool } from './PhotoPreview.vue'
 import { motionEnabled, motionProfiles, presetLabel, profileLink, staticProfiles } from '~/lib/config/studioProfiles'
 import { PROCESSING_LIMITS } from '~/lib/config/processingLimits'
@@ -43,6 +43,14 @@ const sourceTypes = computed(() => mode.value === 'photo'
   ? `PNG, JPG, WebP, AVIF · up to ${sizeLabel(PROCESSING_LIMITS.staticMaxBytes)}`
   : `GIF, APNG, MP4, WebM · up to ${PROCESSING_LIMITS.maxDecodedDurationSeconds} s`)
 const readyToExport = computed(() => !!incoming.value && enabled.value && !importing.value && !dragEdits.value && (mode.value !== 'animation' || !advanced.value || !trimIssue.value))
+const exportHint = computed(() => {
+  if (!enabled.value) return 'Choose an available preset to export.'
+  if (importing.value) return 'Reading your file…'
+  if (!incoming.value) return 'Add a file to enable export.'
+  if (dragEdits.value) return 'Finish the current edit to export.'
+  if (mode.value === 'animation' && advanced.value && trimIssue.value) return 'Adjust the trim range to export.'
+  return ''
+})
 const presetValue = computed({
   get: () => mode.value === 'photo' ? photoPreset.value : motionPreset.value,
   set: (value: string) => { if (mode.value === 'photo') photoPreset.value = value; else motionPreset.value = value },
@@ -57,6 +65,12 @@ function input(event: Event) {
   const field = event.target as HTMLInputElement
   select(field.files?.[0])
   field.value = ''
+}
+function dragOver(event: DragEvent) {
+  if (!event.dataTransfer?.types.includes('Files')) return
+  event.preventDefault()
+  event.dataTransfer.dropEffect = 'copy'
+  dragging.value = true
 }
 function drop(event: DragEvent) {
   dragging.value = false
@@ -205,7 +219,7 @@ async function restoreDraft(draft: ProjectDraft) {
             <span class="file-chip-info"><strong :title="incoming.file.name">{{ incoming.file.name }}</strong><small>{{ formatLabel(incoming.info.mime) }} · {{ sizeLabel(incoming.file.size) }}</small></span>
             <button type="button" class="icon-button" aria-label="Remove file" title="Remove file" @click="removeSource"><X :size="16" /></button>
           </div>
-          <button ref="sourceButton" type="button" class="dropzone" :class="{ dragging, compact: incoming }" :aria-describedby="incoming ? undefined : 'supported-types'" @click="picker?.click()" @dragover.prevent="dragging = true" @dragleave="dragging = false" @drop.prevent="drop">
+          <button ref="sourceButton" type="button" class="dropzone" :class="{ dragging, compact: incoming }" :aria-describedby="incoming ? undefined : 'supported-types'" :aria-busy="importing" @click="picker?.click()" @dragover="dragOver" @dragleave="dragging = false" @drop.prevent="drop">
             <span class="soft-icon"><LoaderCircle v-if="importing" class="loading-icon" :size="21" /><ImagePlus v-else :size="21" /></span>
             <strong>{{ importing ? 'Reading file…' : incoming ? 'Replace file' : 'Choose a file' }}</strong>
             <span v-if="!incoming">or drop it here</span>
@@ -214,8 +228,8 @@ async function restoreDraft(draft: ProjectDraft) {
         <p v-if="!incoming" id="supported-types" class="file-types">{{ sourceTypes }}</p>
         <p v-if="importError" class="inline-error" role="alert">{{ importError }}</p>
         <div v-if="!incoming" class="source-examples">
-          <button type="button" class="text-button example-button" :disabled="importing" @click="example(mode)">Try the {{ mode === 'photo' ? 'fox' : 'animation' }} example <ArrowUpRight :size="15" /></button>
-          <button v-if="mode === 'photo'" type="button" class="text-button example-button" :disabled="importing" @click="example('lemon')">Try the lemon photo <ArrowUpRight :size="15" /></button>
+          <button type="button" class="text-button example-button" :disabled="importing" @click="example(mode)">Try the {{ mode === 'photo' ? 'fox' : 'animation' }} example <ArrowRight :size="15" /></button>
+          <button v-if="mode === 'photo'" type="button" class="text-button example-button" :disabled="importing" @click="example('lemon')">Try the lemon photo <ArrowRight :size="15" /></button>
         </div>
       </section>
 
@@ -273,7 +287,7 @@ async function restoreDraft(draft: ProjectDraft) {
         </div>
       </section>
     </div>
-    <section ref="exportPanel" class="editor-panel export-panel" aria-labelledby="export-heading" tabindex="-1">
+    <section ref="exportPanel" class="editor-panel export-panel" :data-ready="readyToExport" aria-labelledby="export-heading" tabindex="-1">
       <div ref="exportToolbar" class="export-toolbar">
         <div class="export-intro"><span class="soft-icon"><Download :size="20" /></span><div><h2 id="export-heading">Export</h2><p>{{ profile.platform }} · {{ size.width }} × {{ size.height }} px</p></div></div>
         <div v-if="mode === 'photo'" class="export-form">
@@ -284,7 +298,8 @@ async function restoreDraft(draft: ProjectDraft) {
         </div>
         <div class="export-primary">
           <button v-if="running" type="button" class="button button-secondary" @click="cancel(mode)">Cancel export</button>
-          <button v-else type="button" class="button button-primary" :disabled="!readyToExport" @click="submit">{{ actionLabel }} <ArrowUpRight :size="16" /></button>
+          <button v-else type="button" class="button button-primary" :disabled="!readyToExport" :aria-describedby="exportHint ? 'export-hint' : undefined" @click="submit">{{ actionLabel }} <ArrowRight :size="16" /></button>
+          <p v-if="!running && exportHint" id="export-hint" class="field-note">{{ exportHint }}</p>
         </div>
       </div>
       <div v-if="running || failure" class="export-status">
@@ -303,8 +318,8 @@ async function restoreDraft(draft: ProjectDraft) {
     </section>
     <div v-if="incoming && enabled && !toolbarVisible && !compactViewport" class="mobile-export">
       <button v-if="running" type="button" class="button button-secondary" @click="jumpToExport"><LoaderCircle class="loading-icon" :size="17" /> View export progress</button>
-      <button v-else-if="results.length || failure" type="button" class="button button-primary" @click="jumpToExport">View export <ArrowUpRight :size="16" /></button>
-      <button v-else type="button" class="button button-primary" :disabled="!readyToExport" @click="submit">Export {{ mode === 'photo' ? 'sticker' : 'animation' }} <ArrowUpRight :size="16" /></button>
+      <button v-else-if="results.length || failure" type="button" class="button button-primary" @click="jumpToExport">View export <ArrowDown :size="16" /></button>
+      <button v-else type="button" class="button button-primary" :disabled="!readyToExport" @click="submit">Export {{ mode === 'photo' ? 'sticker' : 'animation' }} <ArrowRight :size="16" /></button>
     </div>
     <p class="sr-only" role="status">{{ status }}</p>
   </div>

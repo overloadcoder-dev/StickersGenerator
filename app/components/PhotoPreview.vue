@@ -259,7 +259,7 @@ function keys(event: KeyboardEvent) {
   <section class="editor-panel preview-panel" aria-labelledby="preview-heading">
     <header class="preview-header">
       <div><h2 id="preview-heading">Preview</h2><p>{{ destination }} · {{ size.width }} × {{ size.height }} px</p></div>
-      <div class="flex gap-1">
+      <div v-if="source" class="flex gap-1">
         <button type="button" class="icon-button" aria-label="Undo edit" title="Undo edit" :disabled="!canUndo" @click="emit('undo')"><Undo2 :size="18" /></button>
         <button type="button" class="icon-button" aria-label="Redo edit" title="Redo edit" :disabled="!canRedo" @click="emit('redo')"><Redo2 :size="18" /></button>
       </div>
@@ -294,13 +294,13 @@ function keys(event: KeyboardEvent) {
     </div>
     <footer class="preview-footer">
       <span id="canvas-tips"><Focus :size="15" /> {{ !source ? 'Waiting for a source file' : updatingColor ? 'Updating background preview…' : comparing ? 'Compare cleanup and style' : actualSize ? 'Scroll to inspect at 1:1' : tool === 'frame' ? 'Drag or use arrow keys to move' : 'Click or use arrows and Enter' }}</span>
-      <div class="preview-controls">
-        <StudioSelect v-model="background" label="Preview appearance" compact :disabled="!source">
+      <div v-if="source" class="preview-controls">
+        <StudioSelect v-model="background" label="Preview appearance" compact>
           <option value="checker">Transparency</option><option value="white">Light</option><option value="dark">Dark</option><option value="chat">Chat size</option>
         </StudioSelect>
-        <button type="button" class="icon-button" aria-label="Show alignment guides" title="Show alignment guides" :aria-pressed="grid" :disabled="!source" @click="emit('toggle-guides')"><Grid2X2 :size="17" /></button>
-        <button v-if="source" type="button" class="icon-button" aria-label="Compare original and edited" title="Compare original and edited" :aria-pressed="comparing" @click="comparing = !comparing"><Columns2 :size="17" /></button>
-        <button v-if="source" type="button" class="icon-button" aria-label="View actual pixels" title="View actual pixels" :aria-pressed="actualSize" @click="actualSize = !actualSize"><ScanLine :size="17" /></button>
+        <button type="button" class="icon-button" aria-label="Show alignment guides" title="Show alignment guides" :aria-pressed="grid" @click="emit('toggle-guides')"><Grid2X2 :size="17" /></button>
+        <button type="button" class="icon-button" aria-label="Compare original and edited" title="Compare original and edited" :aria-pressed="comparing" @click="comparing = !comparing"><Columns2 :size="17" /></button>
+        <button type="button" class="icon-button" aria-label="View actual pixels" title="View actual pixels" :aria-pressed="actualSize" @click="actualSize = !actualSize"><ScanLine :size="17" /></button>
       </div>
     </footer>
     <details v-if="source" class="canvas-shortcuts">
@@ -321,7 +321,7 @@ function keys(event: KeyboardEvent) {
 .actual-worktop .canvas-frame { margin-inline: auto; }
 .original-layer { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
 .original-layer canvas { width: 100%; height: 100%; }
-.split-divider { position: absolute; inset-block: 0; width: 2px; background: #fff; box-shadow: 0 0 0 1px #30234e99; pointer-events: none; }
+.split-divider { position: absolute; inset-block: 0; width: 2px; background: #fff; box-shadow: 0 0 0 1px var(--stage); pointer-events: none; }
 .brush-cursor { height: auto; aspect-ratio: 1; border-width: 1px; outline-width: 1px; }
 .comparison-control { border-bottom: 1px solid var(--line); padding: 9px 14px 3px; }
 .canvas-shortcuts { border-top: 1px solid var(--line); padding: 0 14px 4px; }
